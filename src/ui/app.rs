@@ -111,65 +111,74 @@ impl RustcordApp {
     }
 
     fn draw_login(&mut self, ui: &mut egui::Ui) {
-        egui::CentralPanel::default()
+       egui::CentralPanel::default()
             .frame(Frame::new().fill(theme::BG_RAIL))
             .show(ui, |ui| {
-                ui.centered_and_justified(|ui| {
+                let card_width = 340.0;
+                let card_outer_width = card_width + 56.0;
+                let card_heigth = 310.0;
+                let avail = ui.available_size();
+                let top_space = ((avail.y - card_heigth) * 0.5).max(16.0);
+                let left_spaces = ((avail.x - card_outer_width) * 0.5).max(16.0);
+
+                ui.add_space(top_space);
+                ui.horizontal(|ui| {
+                    ui.add_space(left_spaces);
                     Frame::new()
                         .fill(theme::BG_SIDEBAR)
                         .corner_radius(CornerRadius::same(16))
                         .stroke(Stroke::new(1.0, theme::BORDER))
                         .inner_margin(Margin::same(28))
                         .show(ui, |ui| {
-                            ui.set_max_width(340.0);
+                            ui.set_width(card_width);
                             ui.vertical(|ui| {
                                 ui.label(
                                     RichText::new("RUSTCORD")
                                         .size(22.0)
                                         .strong()
-                                        .color(theme::ACCENT),
+                                        .color(theme::ACCENT),  
                                 );
                                 ui.label(
-                                    RichText::new("Chat em tempo real escrito em Rust puro")
+                                    RichText::new("Chat real escrito em rust puro")
                                         .size(13.0)
-                                        .color(theme::TEXT_MUTED),
+                                        .color(theme::TEXT_MUTED)   
                                 );
                                 ui.add_space(18.0);
 
                                 ui.label(
                                     RichText::new("SEU APELIDO")
-                                        .size(11.0)
-                                        .color(theme::TEXT_MUTED),
+                                            .size(11.0)
+                                            .color(theme::TEXT_MUTED)
                                 );
                                 ui.add(
                                     egui::TextEdit::singleline(&mut self.username)
-                                        .desired_width(f32::INFINITY)
-                                        .margin(Margin::symmetric(10, 8)),
+                                                .desired_width(f32::INFINITY)
+                                                .margin(Margin::symmetric(10, 8))
                                 );
-                                ui.add_space(10.0);
+                                ui.add_space(18.0);
 
                                 ui.label(
                                     RichText::new("SERVIDOR WEBSOCKET")
-                                        .size(11.0)
-                                        .color(theme::TEXT_MUTED),
+                                            .size(11.0)
+                                            .color(theme::TEXT_MUTED)
                                 );
                                 ui.add(
                                     egui::TextEdit::singleline(&mut self.server_url)
-                                        .desired_width(f32::INFINITY)
-                                        .margin(Margin::symmetric(10, 8)),
+                                                .desired_width(f32::INFINITY)
+                                                .margin(Margin::symmetric(10, 8)),   
                                 );
                                 ui.add_space(18.0);
 
                                 let enter_pressed = ui.input(|i| i.key_pressed(egui::Key::Enter));
                                 let btn = egui::Button::new(
                                     RichText::new("Entrar no Rustcord")
-                                        .strong()
-                                        .color(Color32::WHITE),
+                                            .strong()
+                                            .color(Color32::WHITE),
                                 )
                                 .fill(theme::ACCENT)
                                 .corner_radius(CornerRadius::same(10))
                                 .min_size(Vec2::new(ui.available_width(), 38.0));
-
+                                
                                 if (ui.add(btn).clicked() || enter_pressed)
                                     && !self.username.trim().is_empty()
                                 {
